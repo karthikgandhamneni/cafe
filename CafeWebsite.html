@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise Café</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #2b1b12, #5c3a21);
+    color: #fff;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 30px;
+  }
+
+  header h1 {
+    font-size: 3em;
+    letter-spacing: 2px;
+    color: #f4d9b4;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  }
+
+  header p {
+    margin-top: 10px;
+    font-size: 1.1em;
+    color: #e8c9a0;
+  }
+
+  .hosted-tag {
+    display: inline-block;
+    margin-top: 15px;
+    background: #f4a94122;
+    border: 1px solid #f4a941;
+    color: #f4d9b4;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85em;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .menu {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .menu h2 {
+    text-align: center;
+    color: #f4d9b4;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: transform 0.25s ease, background 0.25s ease;
+    cursor: pointer;
+  }
+
+  .item:hover {
+    transform: translateY(-6px);
+    background: rgba(244,169,65,0.18);
+  }
+
+  .item .emoji { font-size: 2.2em; }
+  .item h3 { margin: 10px 0 5px; color: #f4d9b4; }
+  .item .price { color: #ffcf8f; font-weight: bold; }
+
+  .counter-box {
+    text-align: center;
+    margin: 40px auto 10px;
+  }
+
+  .counter-box button {
+    background: #f4a941;
+    border: none;
+    color: #2b1b12;
+    font-weight: bold;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .counter-box button:hover { background: #ffbf5e; }
+
+  #visitorMsg {
+    margin-top: 12px;
+    font-size: 0.95em;
+    color: #e8c9a0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 10px 40px;
+    font-size: 0.85em;
+    color: #b89b7c;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☕ Sunrise Café</h1>
+  <p>Freshly brewed happiness, served daily</p>
+  <span class="hosted-tag">🌐 Live on AWS EC2</span>
+</header>
+
+<div class="container">
+  <div class="menu">
+    <h2>Today's Menu</h2>
+    <div class="menu-grid">
+      <div class="item">
+        <div class="emoji">☕</div>
+        <h3>Cappuccino</h3>
+        <div class="price">₹120</div>
+      </div>
+      <div class="item">
+        <div class="emoji">🧊</div>
+        <h3>Cold Brew</h3>
+        <div class="price">₹150</div>
+      </div>
+      <div class="item">
+        <div class="emoji">🥪</div>
+        <h3>Veg Sandwich</h3>
+        <div class="price">₹100</div>
+      </div>
+      <div class="item">
+        <div class="emoji">🧁</div>
+        <h3>Chocolate Muffin</h3>
+        <div class="price">₹90</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="counter-box">
+    <button onclick="greetVisitor()">Say Hello to the Café 👋</button>
+    <div id="visitorMsg"></div>
+  </div>
+</div>
+
+<footer>
+  Hosted on Amazon EC2 &nbsp;|&nbsp; Case Study Project &nbsp;|&nbsp; <span id="clock"></span>
+</footer>
+
+<script>
+  let visits = 0;
+  function greetVisitor() {
+    visits++;
+    const messages = [
+      "Welcome to Sunrise Café! ☀️",
+      "Thanks for stopping by again!",
+      "This click was served by an EC2 instance in Mumbai 🇮🇳",
+      "Would you like a coffee with that click?",
+    ];
+    document.getElementById("visitorMsg").innerText =
+      messages[Math.min(visits - 1, messages.length - 1)] + " (visits: " + visits + ")";
+  }
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerText = now.toLocaleTimeString();
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
