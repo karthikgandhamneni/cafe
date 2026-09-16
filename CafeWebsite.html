@@ -1,126 +1,265 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sunrise Café</title>
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #2b1b12, #5c3a21);
-    color: #fff;
-    min-height: 100vh;
-  }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #2b1b12, #5c3a21);
+  color: #fff;
+  min-height: 100vh;
+}
 
-  header {
-    text-align: center;
-    padding: 60px 20px 30px;
-  }
+header {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
 
+header h1 {
+  font-size: 3em;
+  letter-spacing: 2px;
+  color: #f4d9b4;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 1.1em;
+  color: #e8c9a0;
+}
+
+.hosted-tag {
+  display: inline-block;
+  margin-top: 15px;
+  background: #f4a94122;
+  border: 1px solid #f4a941;
+  color: #f4d9b4;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85em;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.menu {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 30px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.menu h2 {
+  text-align: center;
+  color: #f4d9b4;
+  margin-bottom: 25px;
+  font-size: 1.8em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.item {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+}
+
+.item:hover {
+  transform: translateY(-6px);
+  background: rgba(244,169,65,0.18);
+}
+
+.item .emoji {
+  font-size: 2.2em;
+}
+
+.item h3 {
+  margin: 10px 0 5px;
+  color: #f4d9b4;
+}
+
+.item .price {
+  color: #ffcf8f;
+  font-weight: bold;
+}
+
+.counter-box {
+  text-align: center;
+  margin: 40px auto 10px;
+}
+
+.counter-box button {
+  background: #f4a941;
+  border: none;
+  color: #2b1b12;
+  font-weight: bold;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.counter-box button:hover {
+  background: #ffbf5e;
+}
+
+#visitorMsg {
+  margin-top: 12px;
+  font-size: 0.95em;
+  color: #e8c9a0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px 40px;
+  font-size: 0.85em;
+  color: #b89b7c;
+}
+
+/* Detailed Menu */
+
+#details {
+  display: none;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #f4a941;
+  color: #f4d9b4;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  background: #f4a941;
+  color: #2b1b12;
+}
+
+.details-title {
+  text-align: center;
+  color: #f4d9b4;
+  margin-bottom: 25px;
+}
+
+.food-list {
+  display: grid;
+  gap: 15px;
+}
+
+.food {
+  background: rgba(255,255,255,0.08);
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.food-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.food-icon {
+  font-size: 2em;
+}
+
+.food h3 {
+  color: #f4d9b4;
+}
+
+.food p {
+  color: #cdb69b;
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+
+.food-price {
+  color: #ffcf8f;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+.add-btn {
+  background: #f4a941;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-btn:hover {
+  background: #ffbf5e;
+}
+
+/* Cart */
+
+.cart {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+}
+
+.cart h3 {
+  color: #f4d9b4;
+  margin-bottom: 10px;
+}
+
+#cartItems {
+  color: #e8c9a0;
+  line-height: 1.8;
+}
+
+.total {
+  margin-top: 10px;
+  color: #ffcf8f;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
   header h1 {
-    font-size: 3em;
-    letter-spacing: 2px;
-    color: #f4d9b4;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
-  }
-
-  header p {
-    margin-top: 10px;
-    font-size: 1.1em;
-    color: #e8c9a0;
-  }
-
-  .hosted-tag {
-    display: inline-block;
-    margin-top: 15px;
-    background: #f4a94122;
-    border: 1px solid #f4a941;
-    color: #f4d9b4;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.85em;
-  }
-
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
+    font-size: 2.2em;
   }
 
   .menu {
-    background: rgba(255,255,255,0.06);
-    border-radius: 16px;
-    padding: 30px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    padding: 20px;
   }
 
-  .menu h2 {
-    text-align: center;
-    color: #f4d9b4;
-    margin-bottom: 25px;
-    font-size: 1.8em;
+  .food {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
   }
-
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-  }
-
-  .item {
-    background: rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 18px;
-    text-align: center;
-    transition: transform 0.25s ease, background 0.25s ease;
-    cursor: pointer;
-  }
-
-  .item:hover {
-    transform: translateY(-6px);
-    background: rgba(244,169,65,0.18);
-  }
-
-  .item .emoji { font-size: 2.2em; }
-  .item h3 { margin: 10px 0 5px; color: #f4d9b4; }
-  .item .price { color: #ffcf8f; font-weight: bold; }
-
-  .counter-box {
-    text-align: center;
-    margin: 40px auto 10px;
-  }
-
-  .counter-box button {
-    background: #f4a941;
-    border: none;
-    color: #2b1b12;
-    font-weight: bold;
-    padding: 12px 26px;
-    border-radius: 30px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .counter-box button:hover { background: #ffbf5e; }
-
-  #visitorMsg {
-    margin-top: 12px;
-    font-size: 0.95em;
-    color: #e8c9a0;
-  }
-
-  footer {
-    text-align: center;
-    padding: 30px 10px 40px;
-    font-size: 0.85em;
-    color: #b89b7c;
-  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -130,63 +269,366 @@
 </header>
 
 <div class="container">
-  <div class="menu">
+
+  <!-- HOME PAGE -->
+  <div class="menu" id="home">
+
     <h2>Today's Menu</h2>
+
     <div class="menu-grid">
-      <div class="item">
+
+      <div class="item" onclick="showCategory('coffee')">
         <div class="emoji">☕</div>
-        <h3>Cappuccino</h3>
-        <div class="price">₹120</div>
+        <h3>Coffee</h3>
+        <div class="price">From ₹80</div>
       </div>
-      <div class="item">
+
+      <div class="item" onclick="showCategory('coldbrew')">
         <div class="emoji">🧊</div>
         <h3>Cold Brew</h3>
-        <div class="price">₹150</div>
+        <div class="price">From ₹120</div>
       </div>
-      <div class="item">
+
+      <div class="item" onclick="showCategory('sandwich')">
         <div class="emoji">🥪</div>
-        <h3>Veg Sandwich</h3>
-        <div class="price">₹100</div>
+        <h3>Sandwiches</h3>
+        <div class="price">From ₹100</div>
       </div>
-      <div class="item">
+
+      <div class="item" onclick="showCategory('dessert')">
         <div class="emoji">🧁</div>
-        <h3>Chocolate Muffin</h3>
-        <div class="price">₹90</div>
+        <h3>Desserts</h3>
+        <div class="price">From ₹90</div>
       </div>
+
     </div>
+
   </div>
 
-  <div class="counter-box">
-    <button onclick="greetVisitor()">Say Hello to the Café 👋</button>
-    <div id="visitorMsg"></div>
+  <!-- DETAILS PAGE -->
+
+  <div class="menu" id="details">
+
+    <button class="back-btn" onclick="goHome()">← Back to Menu</button>
+
+    <h2 class="details-title" id="categoryTitle"></h2>
+
+    <div class="food-list" id="foodList"></div>
+
+    <div class="cart">
+
+      <h3>🛒 Your Order</h3>
+
+      <div id="cartItems">
+        No items added yet.
+      </div>
+
+      <div class="total" id="total">
+        Total: ₹0
+      </div>
+
+    </div>
+
   </div>
+
+  <div class="counter-box" id="counter">
+
+    <button onclick="greetVisitor()">
+      Say Hello to the Café 👋
+    </button>
+
+    <div id="visitorMsg"></div>
+
+  </div>
+
 </div>
 
 <footer>
-  Hosted on Amazon EC2 &nbsp;|&nbsp; Case Study Project &nbsp;|&nbsp; <span id="clock"></span>
+  Hosted on Amazon EC2 &nbsp;|&nbsp;
+  Case Study Project &nbsp;|&nbsp;
+  <span id="clock"></span>
 </footer>
 
+
 <script>
-  let visits = 0;
-  function greetVisitor() {
-    visits++;
-    const messages = [
-      "Welcome to Sunrise Café! ☀️",
-      "Thanks for stopping by again!",
-      "This click was served by an EC2 instance in Mumbai 🇮🇳",
-      "Would you like a coffee with that click?",
-    ];
-    document.getElementById("visitorMsg").innerText =
-      messages[Math.min(visits - 1, messages.length - 1)] + " (visits: " + visits + ")";
+
+let visits = 0;
+
+let cart = [];
+
+const menuData = {
+
+  coffee: {
+    title: "☕ Coffee Menu",
+    items: [
+      {
+        name: "Espresso",
+        price: 80,
+        icon: "☕",
+        desc: "Strong and rich classic coffee"
+      },
+      {
+        name: "Cappuccino",
+        price: 120,
+        icon: "☕",
+        desc: "Espresso with steamed milk and foam"
+      },
+      {
+        name: "Latte",
+        price: 130,
+        icon: "🥛",
+        desc: "Smooth espresso with creamy milk"
+      },
+      {
+        name: "Americano",
+        price: 100,
+        icon: "☕",
+        desc: "Espresso with hot water"
+      },
+      {
+        name: "Mocha",
+        price: 150,
+        icon: "🍫",
+        desc: "Chocolate infused coffee"
+      }
+    ]
+  },
+
+  coldbrew: {
+    title: "🧊 Cold Brew Menu",
+    items: [
+      {
+        name: "Classic Cold Brew",
+        price: 120,
+        icon: "🧊",
+        desc: "Smooth coffee brewed cold"
+      },
+      {
+        name: "Vanilla Cold Brew",
+        price: 140,
+        icon: "🍦",
+        desc: "Cold brew with vanilla flavor"
+      },
+      {
+        name: "Caramel Cold Brew",
+        price: 150,
+        icon: "🍯",
+        desc: "Cold brew with caramel sweetness"
+      },
+      {
+        name: "Iced Mocha",
+        price: 160,
+        icon: "🍫",
+        desc: "Chocolate and coffee served chilled"
+      }
+    ]
+  },
+
+  sandwich: {
+    title: "🥪 Sandwich Menu",
+    items: [
+      {
+        name: "Veg Sandwich",
+        price: 100,
+        icon: "🥪",
+        desc: "Fresh vegetables with creamy spread"
+      },
+      {
+        name: "Cheese Sandwich",
+        price: 120,
+        icon: "🧀",
+        desc: "Melted cheese with fresh vegetables"
+      },
+      {
+        name: "Grilled Sandwich",
+        price: 140,
+        icon: "🥪",
+        desc: "Crispy grilled sandwich"
+      },
+      {
+        name: "Paneer Sandwich",
+        price: 150,
+        icon: "🥪",
+        desc: "Spiced paneer with fresh vegetables"
+      }
+    ]
+  },
+
+  dessert: {
+    title: "🧁 Dessert Menu",
+    items: [
+      {
+        name: "Chocolate Muffin",
+        price: 90,
+        icon: "🧁",
+        desc: "Soft muffin with chocolate chips"
+      },
+      {
+        name: "Brownie",
+        price: 110,
+        icon: "🍫",
+        desc: "Rich and fudgy chocolate brownie"
+      },
+      {
+        name: "Cheesecake",
+        price: 150,
+        icon: "🍰",
+        desc: "Creamy classic cheesecake"
+      },
+      {
+        name: "Chocolate Cake",
+        price: 140,
+        icon: "🍰",
+        desc: "Moist chocolate cake"
+      }
+    ]
   }
 
-  function updateClock() {
-    const now = new Date();
-    document.getElementById("clock").innerText = now.toLocaleTimeString();
+};
+
+
+function showCategory(category) {
+
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("counter").style.display = "none";
+
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("categoryTitle").innerText =
+    menuData[category].title;
+
+  const list = document.getElementById("foodList");
+
+  list.innerHTML = "";
+
+  menuData[category].items.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "food";
+
+    div.innerHTML = `
+      <div class="food-info">
+        <div class="food-icon">${item.icon}</div>
+        <div>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="food-price">₹${item.price}</span>
+
+        <button
+          class="add-btn"
+          onclick="addToCart('${item.name}', ${item.price})">
+          Add
+        </button>
+      </div>
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+
+function goHome() {
+
+  document.getElementById("details").style.display = "none";
+
+  document.getElementById("home").style.display = "block";
+
+  document.getElementById("counter").style.display = "block";
+
+}
+
+
+function addToCart(name, price) {
+
+  cart.push({
+    name: name,
+    price: price
+  });
+
+  updateCart();
+
+}
+
+
+function updateCart() {
+
+  const cartItems = document.getElementById("cartItems");
+
+  if(cart.length === 0) {
+
+    cartItems.innerText = "No items added yet.";
+
+    document.getElementById("total").innerText =
+      "Total: ₹0";
+
+    return;
+
   }
-  setInterval(updateClock, 1000);
-  updateClock();
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+
+    total += item.price;
+
+    const div = document.createElement("div");
+
+    div.innerHTML =
+      `${index + 1}. ${item.name} - ₹${item.price}`;
+
+    cartItems.appendChild(div);
+
+  });
+
+  document.getElementById("total").innerText =
+    "Total: ₹" + total;
+
+}
+
+
+function greetVisitor() {
+
+  visits++;
+
+  const messages = [
+    "Welcome to Sunrise Café! ☀️",
+    "Thanks for stopping by again!",
+    "This click was served by an EC2 instance in Mumbai 🇮🇳",
+    "Would you like a coffee with that click?"
+  ];
+
+  document.getElementById("visitorMsg").innerText =
+    messages[Math.min(visits - 1, messages.length - 1)]
+    + " (visits: " + visits + ")";
+
+}
+
+
+function updateClock() {
+
+  const now = new Date();
+
+  document.getElementById("clock").innerText =
+    now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
 </script>
 
 </body>
 </html>
+```
